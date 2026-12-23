@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-bench font-sans text-slate-700 antialiased; line-height: 1.6; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-ink; line-height: 1.15; }
+  :focus-visible { outline: 2px solid #52796F; outline-offset: 2px; }
+  ::selection { background: #D7E4EA; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md2 px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-ink text-white hover:bg-ink-dark; }
+  .btn-accent { @apply bg-sage text-white hover:bg-sage-dark; }
+  .btn-secondary { @apply border border-line bg-white text-ink hover:border-ink/40 hover:bg-bench; }
+  .btn-danger { @apply border border-bad/30 bg-white text-bad hover:bg-bad-tint; }
+  .btn-sm { @apply px-3 py-1.5 text-[13px]; }
+
+  .panel { @apply rounded-lg2 border border-line bg-white shadow-card; }
+  .input {
+    @apply w-full rounded-md2 border border-line bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-ink-faint;
+    @apply focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/25;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .hint { @apply mt-1 text-xs text-ink-soft; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .link { @apply font-medium text-sage-dark underline decoration-sage/40 underline-offset-2 hover:decoration-sage-dark; }
+  .table-th { @apply px-4 py-2.5 text-left text-xs font-semibold text-ink-soft; }
+  .table-td { @apply px-4 py-3 text-sm; }
+  .kicker { @apply flex items-center gap-2 text-sm font-semibold text-sage-dark before:h-0.5 before:w-6 before:rounded-full before:bg-gold before:content-['']; }
+  .skeleton { @apply animate-pulse rounded-md2 bg-bench-deep; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
